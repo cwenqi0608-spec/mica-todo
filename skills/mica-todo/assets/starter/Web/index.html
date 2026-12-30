@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Mica</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="date.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="settings.css">
+<link rel="stylesheet" href="switch.css">
+<link rel="stylesheet" href="palette.css">
+</head>
+<body>
+<main id="pane">
+
+    <div id="tools">
+      <button class="icon" id="settings" title="更多与外观" aria-label="更多与外观"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>
+      <button class="icon" id="collapse" title="收为悬浮球 (⌘M)" aria-label="收为悬浮球" aria-keyshortcuts="Meta+m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16"/></svg></button>
+      <button class="icon" id="add" title="新建待办 (⌘N)" aria-label="新建待办"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></button>
+    </div>
+
+  <div id="content"><div id="rows"></div></div>
+  <footer hidden></footer>
+  <svg id="grip" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15 15 5M10 16 16 10" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+</main>
+<div id="modal" hidden><div id="dialog" role="dialog" aria-modal="true"></div></div>
+<div id="wheel" class="palette" hidden role="toolbar" aria-label="文字样式">
+ <div class="dial">
+  <svg aria-hidden="true" class="fanEdge" width="124" height="49" viewBox="0 0 124 49">
+    <path d="M20.7 32.48 A60 60 0 0 1 103.3 32.48" stroke="#252523" stroke-opacity=".13" stroke-width="32.2"/>
+    <path d="M20.7 32.48 A60 60 0 0 1 103.3 32.48" stroke="#fbfbf9" stroke-width="31"/>
+   </svg>
+  <button data-key="black" title="黑色" aria-label="黑色"><i><svg aria-hidden="true" viewBox="0 0 18 17"><path d="M2.4 1.9 Q9 1.1 15.6 1.9 Q17.6 2.15 17.3 4.2 L15.9 13 Q15.65 14.8 13.9 14.6 Q9 14 4.1 14.6 Q2.35 14.8 2.1 13 L.7 4.2 Q.4 2.15 2.4 1.9Z"/></svg></i></button>
+  <button data-key="red" title="红色" aria-label="红色"><i><svg aria-hidden="true" viewBox="0 0 18 17"><path d="M2.4 1.9 Q9 1.1 15.6 1.9 Q17.6 2.15 17.3 4.2 L15.9 13 Q15.65 14.8 13.9 14.6 Q9 14 4.1 14.6 Q2.35 14.8 2.1 13 L.7 4.2 Q.4 2.15 2.4 1.9Z"/></svg></i></button>
+  <button data-key="blue" title="蓝色" aria-label="蓝色"><i><svg aria-hidden="true" viewBox="0 0 18 17"><path d="M2.4 1.9 Q9 1.1 15.6 1.9 Q17.6 2.15 17.3 4.2 L15.9 13 Q15.65 14.8 13.9 14.6 Q9 14 4.1 14.6 Q2.35 14.8 2.1 13 L.7 4.2 Q.4 2.15 2.4 1.9Z"/></svg></i></button>
+  <button data-key="green" title="网球绿" aria-label="网球绿"><i><svg aria-hidden="true" viewBox="0 0 18 17"><path d="M2.4 1.9 Q9 1.1 15.6 1.9 Q17.6 2.15 17.3 4.2 L15.9 13 Q15.65 14.8 13.9 14.6 Q9 14 4.1 14.6 Q2.35 14.8 2.1 13 L.7 4.2 Q.4 2.15 2.4 1.9Z"/></svg></i></button>
+  <button data-key="bold" title="粗体 (⌘B)" aria-label="粗体"><i><strong>B</strong></i></button>
+ </div>
+</div>
+<div id="toast" role="status" hidden></div>
+<script src="model.js"></script>
+<script src="date.js"></script>
+<script src="motion.js"></script>
+<script src="settings.js"></script>
+<script src="switch.js"></script>
+<script src="palette.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

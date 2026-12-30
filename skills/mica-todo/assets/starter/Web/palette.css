@@ -1,0 +1,42 @@
+/* A small sector of a circle. Its five hit targets are fixed while the
+   individual ink samples lift and rotate around their common pivot. */
+.palette{
+  position:fixed;z-index:9;width:124px;height:49px;touch-action:none;
+  isolation:isolate;user-select:none;transform-origin:50% 76px;
+}
+.dial{width:100%;height:100%;position:relative}
+.fanEdge{position:absolute;inset:0;pointer-events:none;overflow:visible;
+  filter:drop-shadow(0 .6px .8px #00000021) drop-shadow(0 3px 5px #00000012)}
+.fanEdge path{fill:none;stroke-linecap:round}
+.dial button{
+  position:absolute;width:20px;height:26px;transform:translate(-50%,-50%);
+  display:grid;place-items:center;border-radius:13px;touch-action:none;cursor:pointer;
+}
+.dial button i{
+  pointer-events:none;position:relative;display:grid;place-items:center;
+  width:15px;height:15px;font-style:normal;color:var(--ink);
+}
+.dial button i svg{display:block;width:100%;height:100%;overflow:visible;fill:currentColor}
+.dial button:not([data-key=bold]) i:after{
+  content:'';position:absolute;left:calc(50% - 2.5px);bottom:-3.5px;width:5px;height:1.5px;
+  border-radius:2px;background:currentColor;
+  opacity:0;transform:scaleX(.2);transition:opacity .14s,transform .18s ease-out
+}
+.dial button[aria-pressed=true] i:after{opacity:1;transform:scaleX(1)}
+.dial [data-key=black]{--ink:var(--black)}
+.dial [data-key=red]{--ink:var(--red)}
+.dial [data-key=blue]{--ink:var(--blue)}
+.dial [data-key=green]{--ink:#94b91a}
+.dial [data-key=bold] i{width:20px;height:20px;border-radius:50%;color:var(--black);transition:color .12s,background-color .14s}
+.dial strong{font:720 14px/1 -apple-system,BlinkMacSystemFont,sans-serif}
+.dial [data-key=bold][aria-pressed=true] i{background:#e5e5e3}
+.dial [data-key=bold][aria-pressed=true] strong{font-weight:820}
+.dial [data-key=bold]:hover i{background:#dedede}
+.dial [data-key=bold][aria-pressed=true]:hover i{background:#d6d6d4}
+.palette.scrubbing *{cursor:grabbing}
+/* Hide the entire intersecting date line before the first fan frame.
+   Retain its height so the selection and scroll position stay put. */
+#pane.styling .datelead:has(.paletteOverlap) > *,
+#pane.styling .row.selected .ops,
+#pane.styling .paletteOverlap{visibility:hidden;opacity:0;pointer-events:none;transition:none}
+#pane.styling #content{mask-image:none;-webkit-mask-image:none}

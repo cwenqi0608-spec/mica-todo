@@ -1,0 +1,58 @@
+/* Keep task inks independent of the grayscale control palette. */
+.responsiveSheet{
+  --black:#1c1c1e;--blue:var(--black);--secondary:#5c5c5e;--hair:#00000017;
+  --hover:#e9e9ea;--focus:#646466;
+  position:relative;isolation:isolate;color:var(--black);
+}
+.responsiveSheet>:not(.hoverPlate){position:relative}
+.hoverPlate{
+  position:absolute;pointer-events:none;z-index:-1;left:0;top:0;opacity:0;
+  border-radius:11px;background:var(--hover);
+}
+.hoverPlate:after{content:"";position:absolute;inset:0;background:#0000000d;border-radius:inherit;opacity:var(--press)}
+.responsiveSheet .pref,.responsiveSheet .link,.responsiveSheet .close,.responsiveSheet .shortcut{transition:color .16s,scale .2s,opacity .17s}
+.responsiveSheet .pref.lit,.responsiveSheet .link.lit,.responsiveSheet .shortcut.lit{color:var(--black)}
+.responsiveSheet .textbtn svg{transition:transform .26s cubic-bezier(.2,1.16,.39,1)}
+.responsiveSheet .textbtn.lit svg{transform:translateX(2px)}
+.responsiveSheet .mini .close{background:#0000000d}
+.responsiveSheet .mini .close:hover{background:#00000017;scale:1.05;color:var(--black)}
+.responsiveSheet .mini .close:active{scale:.91}
+.responsiveSheet .mini .close:focus:not(:focus-visible){outline:0}
+.responsiveSheet button:focus-visible{outline:1.5px solid var(--focus);outline-offset:2px;border-radius:8px}
+.responsiveSheet .mini .close:focus-visible{border-radius:50%}
+.responsiveSheet .primary:hover{background:#303030}
+.responsiveSheet .glassTrack{border-radius:14px}
+.glassTrack .dialRail{position:relative;height:32px;margin:-8px 0 1px;isolation:isolate}
+.dialRail #glass{position:relative;z-index:3;display:block;width:100%;height:32px;margin:0;opacity:0;cursor:pointer}
+.dialRail.onThumb #glass{cursor:grab}
+.dialRail.held #glass{cursor:grabbing}
+.dialRail #glass::-webkit-slider-thumb{width:18px;height:18px}
+.dialRail.keyboard{outline:1.5px solid var(--focus);outline-offset:1px;border-radius:13px}
+.liquidRibbon,.thumbGlass{position:absolute;pointer-events:none;display:block;left:0;top:0}
+.liquidRibbon{
+  --fill:165px;
+  width:100%;height:32px;clip-path:inset(13px 0 round 9px);
+  background:linear-gradient(to right,#1c1c1e 0,#303030 var(--fill),#c8c8ca var(--fill),#c8c8ca);
+}
+.thumbGlass{
+  z-index:2;width:26px;height:18px;margin:-9px 0 0 -13px;border-radius:18px;overflow:hidden;
+  background:linear-gradient(#fff,#fafafa);
+  box-shadow:0 .5px 1px #00000024,0 1.5px 3.5px #00000021,0 0 0 .5px #00000017;
+}
+#amount{color:#525254;margin-left:auto;transform-origin:100% 50%;transition:color .17s,transform .24s}
+.railHint{color:var(--black);overflow:hidden;white-space:nowrap;font-size:12px;max-width:0;opacity:0;font-variant-numeric:tabular-nums;
+  transition:max-width .19s,opacity .14s,margin-left .18s;letter-spacing:-.1px}
+.glassTrack:has(.predict) .railHint{opacity:1;max-width:59px;margin-left:6px}
+.glassTrack:has(.onThumb,.held) #amount{color:var(--black);transform:scale(1.08)}
+#modal.previewing .glassTrack{border-radius:14px;background:#fafafaf7;box-shadow:0 4px 16px -4px #00000026,0 0 0 .5px #00000010}
+#modal.previewing .glassTrack label{padding-inline:0}
+#modal.previewing #dialog{overflow:visible}
+#modal.previewing .sheet>:not(.glassTrack){pointer-events:none}
+@media(prefers-reduced-transparency:reduce){
+  #modal.previewing .glassTrack{background:#fafafa}
+}
+@media(prefers-contrast:more){
+  .responsiveSheet{--hover:#dedede;--secondary:#3c3c3e;--focus:#1c1c1e}
+  .liquidRibbon{background:linear-gradient(to right,#111 var(--fill),#818181 var(--fill))}
+  .thumbGlass{box-shadow:0 0 0 1px #555}
+}

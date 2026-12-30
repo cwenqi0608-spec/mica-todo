@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mica · Desktop To-Do"
+  short_description: "Build a floating Mac list and connect a local task inbox"
+  default_prompt: "Use $mica-todo to build a floating macOS to-do list and test the local inbox with a synthetic task."

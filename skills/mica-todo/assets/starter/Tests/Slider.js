@@ -1,0 +1,40 @@
+const find=s=>document.querySelector(s);
+const open=()=>{
+  find('#settings').click();
+  for(const a of document.getAnimations())a.finish();
+};
+open();
+const input=find('#glass'),panel=find('#modal');
+const tests=[];
+const expect=(condition,description)=>{if(!condition)throw Error(description+' (value '+input.value+')');tests.push(description)};
+const initial=input.valueAsNumber;
+const event=(type,at,id=1,extra=0)=>{
+  const b=input.getBoundingClientRect();
+  input.dispatchEvent(new PointerEvent(type,{bubbles:true,cancelable:true,pointerId:id,isPrimary:true,pointerType:'mouse',button:0,
+    clientX:b.left+9+at*(b.width-18)/100+extra,clientY:b.top+10}));
+};
+let saves=0;
+input.addEventListener('change',()=>saves++);
+event('pointerdown',initial);
+expect(panel.classList.contains('previewing')&&find('.dialRail.held'),'live preview');
+event('pointermove',50);
+expect(input.value=== '50' && find('#amount').textContent==='50%','thumb drag with live readout');
+event('pointerup',20,2);
+expect(input.value==='50'&&panel.classList.contains('previewing'),'ignore other pointer');
+event('pointerup',30);
+expect(input.value==='30'&&!panel.classList.contains('previewing')&&saves===1,'last point and single commit');
+event('pointerdown',30,1,6);
+expect(input.value==='30','no jump grabbing edge');
+event('pointermove',-40);
+expect(input.value==='0','clamp to minimum');
+event('pointermove',123);
+expect(input.value==='100','clamp to maximum');
+event('pointercancel',78);
+expect(input.value==='30' && saves===1 && !find('.held'),'cancel restores saved preference');
+event('pointerdown',80); event('pointerup',80);
+expect(input.value==='80'&&saves===2,'tap track');
+event('pointerdown',80);event('pointermove',48);
+input.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+open();
+expect(find('#glass').value==='80' && !panel.classList.contains('previewing'),'escape restores preference on reopen');
+return tests;
